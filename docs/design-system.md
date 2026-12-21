@@ -53,8 +53,8 @@ Breakpoints zijn gekozen op basis van de content (waar een layout niet meer past
 
 | Breedte | Gedrag |
 |---|---|
-| vanaf 1280 px | Skills naast elkaar: quote (376 px) en 5-koloms grid. |
-| tot 1279 px | Skills gestapeld: quote boven het grid. Vanaf 835 px 5 kolommen; daaronder kolommen van minimaal 140 px (auto-fit). |
+| vanaf 1024 px | Skills naast elkaar: quote (vloeiend 280–376 px) en 5-koloms grid. Projectkaarten: afbeeldingen naast de details (vloeiend 320–394 px). |
+| tot 1023 px | Skills gestapeld: quote boven het grid. Vanaf 835 px 5 kolommen; daaronder kolommen van minimaal 140 px (auto-fit). |
 | vanaf 900 px | Desktopnavigatie in de header. |
 | tot 899 px | Menuknop en paneel: tablet-paneel van 481 tot 899 px, mobiel paneel tot 480 px. |
 | vanaf 835 px | Desktop-hero met vloeiende maten (zie hieronder). |
@@ -65,6 +65,7 @@ Breakpoints zijn gekozen op basis van de content (waar een layout niet meer past
 ### Vloeiende maten
 
 - De contentmarge (`--content-gutter`) loopt lineair van 40 px op 834 px naar 112 px op 1810 px en blijft daarboven 112 px.
+- Grote koppen (sectietitels, hero-naam, paginatitels) en de bodytekst lopen lineair van de tabletmaat op 834 px naar de Figma-maat op 1810 px via tokens in `:root` (`--font-size-section-title`, `--font-size-hero-name`, `--font-size-page-title`, `--font-size-detail-title`, `--font-size-body`). Zo is een laptop (±1280 px) een kleinere desktop in plaats van een ingezoomde.
 - De hero is een rij met vloeiende breedtes: tekst `clamp(410px, …, 720px)`, portret `clamp(312px, …, 400px)`, tussenruimte `clamp(32px, …, 300px)`. Op 1810 px zijn dat de Figma-maten.
 - Het portret (versiering en foto) is in `cqw` (procent van de portretbreedte) getekend, zodat de ring en de foto met het portret meeschalen.
 - Overflow wordt niet verborgen. Layouts gebruiken `min-width: 0` op flex- en grid-items, `minmax(0, 1fr)` in grids en `flex-wrap` waar knoppen of logo's anders zouden breken.

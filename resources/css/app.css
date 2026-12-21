@@ -57,10 +57,16 @@
     --radius-card: 24px;
     --radius-tile: 12px;
 
-    /* Centrale typografie-schaal: sectietitels, kaarttitels en lopende tekst. Breakpoints overschrijven deze tokens. */
-    --font-size-section-title: 3.25rem;
+    /* Centrale typografie-schaal: sectietitels, kaarttitels en lopende tekst. Breakpoints overschrijven deze tokens.
+       Grote koppen lopen lineair van de tablet-maat (834px) naar de Figma-desktopmaat (1810px), net als --content-gutter. */
+    --font-size-section-title: clamp(2.75rem, calc(2.3227rem + 0.8197vw * var(--text-scale)), 3.25rem);
     --font-size-card-title: 1.5625rem;
-    --font-size-body: 1.125rem;
+    --font-size-body: clamp(1.0625rem, calc(1.0091rem + 0.1025vw * var(--text-scale)), 1.125rem);
+    /* 62px (834px) naar 96px (1810px). */
+    --font-size-hero-name: clamp(3.875rem, calc(2.0592rem + 3.4836vw * var(--text-scale)), 6rem);
+    /* Paginatitels: 60px (834px) naar 76px (1810px), detailtitel 72px naar 88px. */
+    --font-size-page-title: clamp(3.75rem, calc(2.8955rem + 1.6393vw * var(--text-scale)), 4.75rem);
+    --font-size-detail-title: clamp(4.5rem, calc(3.6455rem + 1.6393vw * var(--text-scale)), 5.5rem);
 
     /* Vaste ruimte tussen de laatste sectie van een pagina en de footer. */
     --page-end-space: 6rem;
@@ -111,30 +117,26 @@
 }
 
 /* Hele scrollbar */
-::-webkit-scrollbar
-{
+::-webkit-scrollbar {
     width: .75rem;
     height: .75rem;
 }
 
 /* Scrollbar track (achtergrond) */
-::-webkit-scrollbar-track
-{
+::-webkit-scrollbar-track {
     background: var(--color-scrollbar-track);
     border-radius: 10px;
 }
 
 /* Scrollbar thumb (het schuifje) */
-::-webkit-scrollbar-thumb
-{
+::-webkit-scrollbar-thumb {
     background: var(--accent);
     border-radius: 10px;
     border: 3px solid var(--color-scrollbar-track);
 }
 
 /* Scrollbar thumb hover */
-::-webkit-scrollbar-thumb:hover
-{
+::-webkit-scrollbar-thumb:hover {
     background: var(--accent-strong);
 }
 
@@ -157,7 +159,7 @@ main {
     padding-bottom: var(--page-end-space);
 }
 
-main > :last-child {
+main> :last-child {
     padding-bottom: 0;
 }
 
@@ -765,7 +767,7 @@ input,
     margin: 0;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 6rem;
+    font-size: var(--font-size-hero-name);
     line-height: 0.98;
     letter-spacing: 0;
     color: var(--color-text);
@@ -1119,7 +1121,8 @@ input,
 
 .skills {
     display: grid;
-    grid-template-columns: 376px 1fr;
+    /* Quote 376px op 1810px (Figma), lineair naar 280px op 1024px. */
+    grid-template-columns: clamp(280px, calc(12.21vw + 155px), 376px) minmax(0, 1fr);
     gap: 1.5rem;
     align-items: stretch;
 }
@@ -1151,7 +1154,8 @@ input,
 .skills__quote-text {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: 1.1875rem;
+    font-size: 1rem;
+    /* Eventueel veranderen, checken op groot scherm */
     line-height: 1.7;
 }
 
@@ -1398,30 +1402,23 @@ input,
 }
 
 /* Externe links in verhalen en stages: het linkicoon als inline mask, in de kleur van de link en gelijk aan de tekstgrootte. */
-/* Link en icoon vormen één geheel: de link is een inline-block, zodat hij als blok naar de volgende regel verspringt in plaats van het icoon alleen. */
+/* De link blijft inline, zodat de tekst gewoon doorloopt. Het icoon is een inline pseudo-element dat met een harde spatie (U+00A0)
+   aan het laatste woord vastzit: zo verspringen alleen dat woord en het icoon samen naar de volgende regel, nooit het icoon alleen. */
 .internship-card__text a[class="timeline-link"],
 .story-card__text a[class="timeline-link"],
 .education-card__story a[class="timeline-link"],
 .about-card p a[class="about-link"] {
-    display: inline-block;
-    max-width: 100%;
     overflow-wrap: anywhere;
 }
 
-/* .story-card__text a[target='_blank']::after, */
 .internship-card__text a[class="timeline-link"]::after,
 .story-card__text a[class="timeline-link"]::after,
 .education-card__story a[class="timeline-link"]::after,
-.about-card p a[class="about-link"]::after
- {
-    content: '';
-    display: inline-block;
-    width: 1em;
-    height: 1em;
-    margin-left: 0.25em;
-    vertical-align: -0.125em;
+.about-card p a[class="about-link"]::after {
+    content: '\00a0';
+    padding-right: 1em;
     background-color: currentColor;
-    mask: var(--external-link-icon) center / contain no-repeat;
+    mask: var(--external-link-icon) right center / 1em 1em no-repeat;
 }
 
 .internships {
@@ -1467,7 +1464,7 @@ input,
     object-position: center;
 }
 
-.internship-card__org > div {
+.internship-card__org>div {
     min-width: 0;
 }
 
@@ -1513,7 +1510,8 @@ input,
 
 /*
  * Breakpoints (op basis van de content, niet van willekeurige schermbreedtes):
- * 1279px  skills: de 5-koloms grid past niet naast de quote; daaronder gestapeld (zoals 834px-ontwerp).
+ * 1023px  skills: de 5-koloms grid past niet naast de (meeschalende) quote; daaronder gestapeld (zoals 834px-ontwerp).
+ *          Range-syntax (width < 1024px) laat geen gat bij fractionele schaling (bv. 1279,5px).
  * 899px   header: de desktopnavigatie past niet meer; daaronder het tablet/mobiele menu.
  * 834px   tablet-ontwerp (hero-rij 410 + 312 px, portret 312 px).
  * 720px   compact: hero en tijdlijn gestapeld (zoals het mobiele ontwerp).
@@ -1521,7 +1519,7 @@ input,
  */
 
 /* Skills gestapeld: quote boven het grid, 5 kolommen zoals het tablet-ontwerp. */
-@media (max-width: 1279px) {
+@media (width < 1024px) {
     .skills {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -1838,18 +1836,18 @@ input,
     }
 
     /* Tailwind's [hidden] reset is !important inside @layer base, which beats unlayered rules. The rule is placed in the same layer so the more specific selector wins. */
-@layer base {
-    @media (max-width: 899px) {
-        .popover--nav[hidden] {
-            display: grid !important;
+    @layer base {
+        @media (max-width: 899px) {
+            .popover--nav[hidden] {
+                display: grid !important;
+            }
         }
     }
-}
 
-/* Mobile and tablet: the submenu is not a popover but a list that is always visible under the Kennisbank row. */
+    /* Mobile and tablet: the submenu is not a popover but a list that is always visible under the Kennisbank row. */
     /* The triangle points up while the submenu is closed and turns down while it is open (the SVG points up). */
-    .popover-anchor--current > .site-nav__trigger .site-nav__trigger-chevron,
-    .popover-anchor:has(> .site-nav__trigger[aria-expanded='true']) > .site-nav__trigger .site-nav__trigger-chevron {
+    .popover-anchor--current>.site-nav__trigger .site-nav__trigger-chevron,
+    .popover-anchor:has(> .site-nav__trigger[aria-expanded='true'])>.site-nav__trigger .site-nav__trigger-chevron {
         transform: rotate(180deg);
     }
 
@@ -1869,7 +1867,7 @@ input,
         transition: grid-template-rows var(--motion-duration) ease, visibility var(--motion-duration) ease;
     }
 
-    .popover--nav > .popover__links {
+    .popover--nav>.popover__links {
         min-height: 0;
         overflow: hidden;
         padding-top: 0;
@@ -1877,14 +1875,14 @@ input,
         transition: opacity var(--motion-duration) ease, padding-top var(--motion-duration) ease;
     }
 
-    .popover-anchor--current > .popover--nav,
-    .popover-anchor:has(> .site-nav__trigger[aria-expanded='true']) > .popover--nav {
+    .popover-anchor--current>.popover--nav,
+    .popover-anchor:has(> .site-nav__trigger[aria-expanded='true'])>.popover--nav {
         grid-template-rows: 1fr;
         visibility: visible;
     }
 
-    .popover-anchor--current > .popover--nav > .popover__links,
-    .popover-anchor:has(> .site-nav__trigger[aria-expanded='true']) > .popover--nav > .popover__links {
+    .popover-anchor--current>.popover--nav>.popover__links,
+    .popover-anchor:has(> .site-nav__trigger[aria-expanded='true'])>.popover--nav>.popover__links {
         opacity: 1;
         padding-top: 12px;
     }
@@ -2181,16 +2179,15 @@ input,
         align-items: center;
     }
 
-.portrait__orbit {
-    left: 6cqw;
-    top: 6cqw;
-    width: 88cqw;
-    height: 88cqw;
-    --orbit-radius: 40.375cqw;
-}
+    .portrait__orbit {
+        left: 6cqw;
+        top: 6cqw;
+        width: 88cqw;
+        height: 88cqw;
+        --orbit-radius: 40.375cqw;
+    }
 
-    .intro-text
-    {
+    .intro-text {
         text-align: center;
     }
 
@@ -2253,7 +2250,7 @@ input,
         gap: 0;
     }
 
-    .section-heading > div {
+    .section-heading>div {
         flex: 0 0 100%;
         min-width: 0;
     }
@@ -2582,8 +2579,7 @@ input,
     /* padding-block: 10px; */
 }
 
-.education-section--certificates
-{
+.education-section--certificates {
     margin-top: 150px;
 }
 
@@ -2744,6 +2740,7 @@ input,
     font-size: 1.25rem;
     line-height: 1.7;
     color: var(--color-muted);
+    padding: 0 1.5rem;
 }
 
 .education-card__story p {
@@ -2771,6 +2768,7 @@ input,
     font-size: 1.125rem;
     line-height: 1.2;
     color: var(--color-muted);
+    padding: 0 1.5rem;
 }
 
 .education-card__facts {
@@ -2945,6 +2943,7 @@ input,
         flex: 0 0 auto;
         width: 100%;
         font-size: 1rem;
+        /* padding-left: 1rem; */
     }
 
     .education-card__story {
@@ -2980,6 +2979,7 @@ input,
 }
 
 @media (max-width: 480px) {
+
     .education-intro,
     .education-section {
         padding-inline: 24px;
@@ -2996,7 +2996,7 @@ input,
     min-height: 100dvh;
 }
 
-.body--fill > main {
+.body--fill>main {
     display: flex;
     flex-direction: column;
     flex: 1 0 auto;
@@ -3045,7 +3045,7 @@ input,
     margin: 0;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 4.75rem;
+    font-size: var(--font-size-page-title);
     line-height: 1.05;
     letter-spacing: -3px;
     color: var(--color-text);
@@ -3068,12 +3068,6 @@ input,
     flex-wrap: wrap;
     justify-content: center;
     gap: 16px;
-}
-
-@media (max-width: 1279px) {
-    .not-found__title {
-        font-size: 3.75rem;
-    }
 }
 
 @media (max-width: 600px) {
@@ -3147,8 +3141,7 @@ input,
     gap: 50px;
 }
 
-@media (max-width: 480px)
-{
+@media (max-width: 480px) {
     .about-accordions {
         gap: 25px;
     }
@@ -3182,6 +3175,7 @@ input,
     line-height: 1.2;
     color: var(--accent);
     overflow-wrap: anywhere;
+    font-weight: bold;
 }
 
 @media (max-width: 480px) {
@@ -3326,6 +3320,7 @@ input,
 }
 
 @media (max-width: 834px) {
+
     .about-card,
     .about-accordion {
         padding: 28px;
