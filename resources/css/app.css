@@ -57,10 +57,16 @@
     --radius-card: 24px;
     --radius-tile: 12px;
 
-    /* Centrale typografie-schaal: sectietitels, kaarttitels en lopende tekst. Breakpoints overschrijven deze tokens. */
-    --font-size-section-title: 3.25rem;
+    /* Centrale typografie-schaal: sectietitels, kaarttitels en lopende tekst. Breakpoints overschrijven deze tokens.
+       Grote koppen lopen lineair van de tablet-maat (834px) naar de Figma-desktopmaat (1810px), net als --content-gutter. */
+    --font-size-section-title: clamp(2.75rem, calc(2.3227rem + 0.8197vw * var(--text-scale)), 3.25rem);
     --font-size-card-title: 1.5625rem;
-    --font-size-body: 1.125rem;
+    --font-size-body: clamp(1.0625rem, calc(1.0091rem + 0.1025vw * var(--text-scale)), 1.125rem);
+    /* 62px (834px) naar 96px (1810px). */
+    --font-size-hero-name: clamp(3.875rem, calc(2.0592rem + 3.4836vw * var(--text-scale)), 6rem);
+    /* Paginatitels: 60px (834px) naar 76px (1810px), detailtitel 72px naar 88px. */
+    --font-size-page-title: clamp(3.75rem, calc(2.8955rem + 1.6393vw * var(--text-scale)), 4.75rem);
+    --font-size-detail-title: clamp(4.5rem, calc(3.6455rem + 1.6393vw * var(--text-scale)), 5.5rem);
 
     /* Vaste ruimte tussen de laatste sectie van een pagina en de footer. */
     --page-end-space: 6rem;
@@ -761,7 +767,7 @@ input,
     margin: 0;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 6rem;
+    font-size: var(--font-size-hero-name);
     line-height: 0.98;
     letter-spacing: 0;
     color: var(--color-text);
@@ -1115,7 +1121,8 @@ input,
 
 .skills {
     display: grid;
-    grid-template-columns: 376px 1fr;
+    /* Quote 376px op 1810px (Figma), lineair naar 280px op 1024px. */
+    grid-template-columns: clamp(280px, calc(12.21vw + 155px), 376px) minmax(0, 1fr);
     gap: 1.5rem;
     align-items: stretch;
 }
@@ -1147,7 +1154,8 @@ input,
 .skills__quote-text {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: 1.1875rem;
+    font-size: 1rem;
+    /* Eventueel veranderen, checken op groot scherm */
     line-height: 1.7;
 }
 
@@ -1502,7 +1510,8 @@ input,
 
 /*
  * Breakpoints (op basis van de content, niet van willekeurige schermbreedtes):
- * 1279px  skills: de 5-koloms grid past niet naast de quote; daaronder gestapeld (zoals 834px-ontwerp).
+ * 1023px  skills: de 5-koloms grid past niet naast de (meeschalende) quote; daaronder gestapeld (zoals 834px-ontwerp).
+ *          Range-syntax (width < 1024px) laat geen gat bij fractionele schaling (bv. 1279,5px).
  * 899px   header: de desktopnavigatie past niet meer; daaronder het tablet/mobiele menu.
  * 834px   tablet-ontwerp (hero-rij 410 + 312 px, portret 312 px).
  * 720px   compact: hero en tijdlijn gestapeld (zoals het mobiele ontwerp).
@@ -1510,7 +1519,7 @@ input,
  */
 
 /* Skills gestapeld: quote boven het grid, 5 kolommen zoals het tablet-ontwerp. */
-@media (max-width: 1279px) {
+@media (width < 1024px) {
     .skills {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -3036,7 +3045,7 @@ input,
     margin: 0;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 4.75rem;
+    font-size: var(--font-size-page-title);
     line-height: 1.05;
     letter-spacing: -3px;
     color: var(--color-text);
@@ -3059,12 +3068,6 @@ input,
     flex-wrap: wrap;
     justify-content: center;
     gap: 16px;
-}
-
-@media (max-width: 1279px) {
-    .not-found__title {
-        font-size: 3.75rem;
-    }
 }
 
 @media (max-width: 600px) {
@@ -3172,6 +3175,7 @@ input,
     line-height: 1.2;
     color: var(--accent);
     overflow-wrap: anywhere;
+    font-weight: bold;
 }
 
 @media (max-width: 480px) {

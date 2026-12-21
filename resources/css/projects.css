@@ -1,6 +1,6 @@
 /*
  * Projects overview (/projecten) and project detail (/projecten/{slug}).
- * Breakpoints follow the Figma frames: mobile up to 600px (frame 390px), tablet 601px to 1279px (frame 834px), desktop from 1280px.
+ * Breakpoints follow the Figma frames: mobile up to 600px (frame 390px), tablet 601px to 1023px (frame 834px), desktop from 1024px (fluid towards the 1810px frame).
  * Colours come from the theme tokens in app.css, except the status badges, which keep their Figma colours in both themes.
  */
 
@@ -111,7 +111,7 @@
 }
 
 .projects-intro__title {
-    font-size: 4.75rem;
+    font-size: var(--font-size-page-title);
     line-height: 1.05;
     letter-spacing: -3px;
 }
@@ -495,10 +495,11 @@
 .project-card__media {
     display: grid;
     flex-shrink: 0;
-    grid-template-columns: repeat(2, 190px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(153px, 1fr));
     gap: 14px;
-    width: 394px;
+    /* 394px op 1810px (Figma), lineair naar 320px op 1024px. */
+    width: clamp(320px, calc(9.415vw + 223.6px), 394px);
 }
 
 .project-card__image {
@@ -828,7 +829,7 @@
 }
 
 .project-detail__title {
-    font-size: 5.5rem;
+    font-size: var(--font-size-detail-title);
     line-height: 1;
     letter-spacing: -3.5px;
     overflow-wrap: anywhere;
@@ -1606,13 +1607,9 @@
     border-color: var(--accent-hover);
 }
 
-/* ---------- Responsive: tablet and smaller (up to 1279px) ---------- */
+/* ---------- Responsive: tablet and smaller (up to 1023px) ---------- */
 
-@media (max-width: 1279px) {
-    .projects-intro__title {
-        font-size: 3.75rem;
-    }
-
+@media (width < 1024px) {
     .project-card,
     .project-card--details-first {
         flex-direction: column;
@@ -1643,10 +1640,6 @@
 
     .project-card__footer .project-tags {
         align-self: stretch;
-    }
-
-    .project-detail__title {
-        font-size: 4.5rem;
     }
 
     .project-chapter {
