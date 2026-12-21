@@ -111,30 +111,26 @@
 }
 
 /* Hele scrollbar */
-::-webkit-scrollbar
-{
+::-webkit-scrollbar {
     width: .75rem;
     height: .75rem;
 }
 
 /* Scrollbar track (achtergrond) */
-::-webkit-scrollbar-track
-{
+::-webkit-scrollbar-track {
     background: var(--color-scrollbar-track);
     border-radius: 10px;
 }
 
 /* Scrollbar thumb (het schuifje) */
-::-webkit-scrollbar-thumb
-{
+::-webkit-scrollbar-thumb {
     background: var(--accent);
     border-radius: 10px;
     border: 3px solid var(--color-scrollbar-track);
 }
 
 /* Scrollbar thumb hover */
-::-webkit-scrollbar-thumb:hover
-{
+::-webkit-scrollbar-thumb:hover {
     background: var(--accent-strong);
 }
 
@@ -157,7 +153,7 @@ main {
     padding-bottom: var(--page-end-space);
 }
 
-main > :last-child {
+main> :last-child {
     padding-bottom: 0;
 }
 
@@ -1412,8 +1408,7 @@ input,
 .internship-card__text a[class="timeline-link"]::after,
 .story-card__text a[class="timeline-link"]::after,
 .education-card__story a[class="timeline-link"]::after,
-.about-card p a[class="about-link"]::after
- {
+.about-card p a[class="about-link"]::after {
     content: '';
     display: inline-block;
     width: 1em;
@@ -1467,7 +1462,7 @@ input,
     object-position: center;
 }
 
-.internship-card__org > div {
+.internship-card__org>div {
     min-width: 0;
 }
 
@@ -1838,18 +1833,18 @@ input,
     }
 
     /* Tailwind's [hidden] reset is !important inside @layer base, which beats unlayered rules. The rule is placed in the same layer so the more specific selector wins. */
-@layer base {
-    @media (max-width: 899px) {
-        .popover--nav[hidden] {
-            display: grid !important;
+    @layer base {
+        @media (max-width: 899px) {
+            .popover--nav[hidden] {
+                display: grid !important;
+            }
         }
     }
-}
 
-/* Mobile and tablet: the submenu is not a popover but a list that is always visible under the Kennisbank row. */
+    /* Mobile and tablet: the submenu is not a popover but a list that is always visible under the Kennisbank row. */
     /* The triangle points up while the submenu is closed and turns down while it is open (the SVG points up). */
-    .popover-anchor--current > .site-nav__trigger .site-nav__trigger-chevron,
-    .popover-anchor:has(> .site-nav__trigger[aria-expanded='true']) > .site-nav__trigger .site-nav__trigger-chevron {
+    .popover-anchor--current>.site-nav__trigger .site-nav__trigger-chevron,
+    .popover-anchor:has(> .site-nav__trigger[aria-expanded='true'])>.site-nav__trigger .site-nav__trigger-chevron {
         transform: rotate(180deg);
     }
 
@@ -1869,7 +1864,7 @@ input,
         transition: grid-template-rows var(--motion-duration) ease, visibility var(--motion-duration) ease;
     }
 
-    .popover--nav > .popover__links {
+    .popover--nav>.popover__links {
         min-height: 0;
         overflow: hidden;
         padding-top: 0;
@@ -1877,14 +1872,14 @@ input,
         transition: opacity var(--motion-duration) ease, padding-top var(--motion-duration) ease;
     }
 
-    .popover-anchor--current > .popover--nav,
-    .popover-anchor:has(> .site-nav__trigger[aria-expanded='true']) > .popover--nav {
+    .popover-anchor--current>.popover--nav,
+    .popover-anchor:has(> .site-nav__trigger[aria-expanded='true'])>.popover--nav {
         grid-template-rows: 1fr;
         visibility: visible;
     }
 
-    .popover-anchor--current > .popover--nav > .popover__links,
-    .popover-anchor:has(> .site-nav__trigger[aria-expanded='true']) > .popover--nav > .popover__links {
+    .popover-anchor--current>.popover--nav>.popover__links,
+    .popover-anchor:has(> .site-nav__trigger[aria-expanded='true'])>.popover--nav>.popover__links {
         opacity: 1;
         padding-top: 12px;
     }
@@ -2181,16 +2176,15 @@ input,
         align-items: center;
     }
 
-.portrait__orbit {
-    left: 6cqw;
-    top: 6cqw;
-    width: 88cqw;
-    height: 88cqw;
-    --orbit-radius: 40.375cqw;
-}
+    .portrait__orbit {
+        left: 6cqw;
+        top: 6cqw;
+        width: 88cqw;
+        height: 88cqw;
+        --orbit-radius: 40.375cqw;
+    }
 
-    .intro-text
-    {
+    .intro-text {
         text-align: center;
     }
 
@@ -2253,7 +2247,7 @@ input,
         gap: 0;
     }
 
-    .section-heading > div {
+    .section-heading>div {
         flex: 0 0 100%;
         min-width: 0;
     }
@@ -2582,8 +2576,7 @@ input,
     /* padding-block: 10px; */
 }
 
-.education-section--certificates
-{
+.education-section--certificates {
     margin-top: 150px;
 }
 
@@ -2744,6 +2737,7 @@ input,
     font-size: 1.25rem;
     line-height: 1.7;
     color: var(--color-muted);
+    padding: 0 1.5rem;
 }
 
 .education-card__story p {
@@ -2771,6 +2765,7 @@ input,
     font-size: 1.125rem;
     line-height: 1.2;
     color: var(--color-muted);
+    padding: 0 1.5rem;
 }
 
 .education-card__facts {
@@ -2945,6 +2940,7 @@ input,
         flex: 0 0 auto;
         width: 100%;
         font-size: 1rem;
+        /* padding-left: 1rem; */
     }
 
     .education-card__story {
@@ -2980,6 +2976,7 @@ input,
 }
 
 @media (max-width: 480px) {
+
     .education-intro,
     .education-section {
         padding-inline: 24px;
@@ -2996,7 +2993,7 @@ input,
     min-height: 100dvh;
 }
 
-.body--fill > main {
+.body--fill>main {
     display: flex;
     flex-direction: column;
     flex: 1 0 auto;
@@ -3147,8 +3144,7 @@ input,
     gap: 50px;
 }
 
-@media (max-width: 480px)
-{
+@media (max-width: 480px) {
     .about-accordions {
         gap: 25px;
     }
@@ -3326,6 +3322,7 @@ input,
 }
 
 @media (max-width: 834px) {
+
     .about-card,
     .about-accordion {
         padding: 28px;
