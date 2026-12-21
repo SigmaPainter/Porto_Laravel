@@ -1394,29 +1394,23 @@ input,
 }
 
 /* Externe links in verhalen en stages: het linkicoon als inline mask, in de kleur van de link en gelijk aan de tekstgrootte. */
-/* Link en icoon vormen één geheel: de link is een inline-block, zodat hij als blok naar de volgende regel verspringt in plaats van het icoon alleen. */
+/* De link blijft inline, zodat de tekst gewoon doorloopt. Het icoon is een inline pseudo-element dat met een harde spatie (U+00A0)
+   aan het laatste woord vastzit: zo verspringen alleen dat woord en het icoon samen naar de volgende regel, nooit het icoon alleen. */
 .internship-card__text a[class="timeline-link"],
 .story-card__text a[class="timeline-link"],
 .education-card__story a[class="timeline-link"],
 .about-card p a[class="about-link"] {
-    display: inline-block;
-    max-width: 100%;
     overflow-wrap: anywhere;
 }
 
-/* .story-card__text a[target='_blank']::after, */
 .internship-card__text a[class="timeline-link"]::after,
 .story-card__text a[class="timeline-link"]::after,
 .education-card__story a[class="timeline-link"]::after,
 .about-card p a[class="about-link"]::after {
-    content: '';
-    display: inline-block;
-    width: 1em;
-    height: 1em;
-    margin-left: 0.25em;
-    vertical-align: -0.125em;
+    content: '\00a0';
+    padding-right: 1em;
     background-color: currentColor;
-    mask: var(--external-link-icon) center / contain no-repeat;
+    mask: var(--external-link-icon) right center / 1em 1em no-repeat;
 }
 
 .internships {
