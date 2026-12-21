@@ -1154,8 +1154,8 @@ input,
 .skills__quote-text {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: 1rem;
-    /* Eventueel veranderen, checken op groot scherm */
+    /* 16px tot 1280px, lineair naar 19px op 1810px zodat de tekst de quote vult; de quote zelf groeit niet (max 376px, hoogte = skills-grid). */
+    font-size: clamp(1rem, calc(0.5472rem + 0.566vw * var(--text-scale)), 1.1875rem);
     line-height: 1.7;
 }
 
